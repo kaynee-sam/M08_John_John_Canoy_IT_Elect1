@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    } 
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .success {
+      color: green;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    a{
+     text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+    <div id="message"></div>
+    <form id="registrationForm" action="function/auth.php" method="POST">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button type="submit">Register now</button>
+      <p>have account? <a href="login.php">Login here</a> </p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm')
+    const messageDiv = document.getElementById('message')
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault()
+      const fullname = document.getElementById('fullname').value.trim()
+      const email = document.getElementById('email').value.trim()
+      const username = document.getElementById('username').value.trim()
+      const password = document.getElementById('password').value
+      const confirmPassword = document.getElementById('confirmPassword').value
+
+      if (!fullname || !email || !username || !password || !confirmPassword) {
+        displayMessage('All fields are required', 'error')
+        return
+      }
+
+      if (password !== confirmPassword) {
+        displayMessage('Passwords do not match', 'error')
+        return
+      }
+
+      displayMessage('Registration successful!', 'success')
+      form.reset()
+    })
+
+    function displayMessage(msg, type) {
+      messageDiv.textContent = msg
+      messageDiv.className = type
+    }
+  </script>
+</body>
+</html>
