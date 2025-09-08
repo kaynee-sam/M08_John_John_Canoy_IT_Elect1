@@ -1,17 +1,15 @@
 import React from 'react';
-import CounterApp from './CounterApp';
-import ColorChanger from './ColorChanger';
- function App(){
+import Comment from './Comment'
+export default function App(){
 
  return(
    <>
- <CounterApp/>
- <ColorChanger/>
+ <Comment/>
+ 
  
  </>
  )
  }
- export default App;
  
 
  
