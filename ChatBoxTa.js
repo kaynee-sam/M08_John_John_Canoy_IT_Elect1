@@ -43,7 +43,7 @@ export default function ChatBox() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#f5f5f5" },
+  container: { flex: 1, backgroundColor: "lightblue" },
   messageBubble: {
     backgroundColor: "#4e8ef7",
     padding: 10,
@@ -52,7 +52,8 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     maxWidth: "80%",
   },
-  messageText: { color: "white", fontSize: 16 },
+  messageText: { color: "white", 
+  fontSize: 16 },
   inputContainer: {
     flexDirection: "row",
     padding: 10,
@@ -60,7 +61,14 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     backgroundColor: "white",
   },
-  input: { flex: 1, borderWidth: 1, borderColor: "#ccc", borderRadius: 20, paddingHorizontal: 12 },
-  sendButton: { marginLeft: 8, backgroundColor: "#4e8ef7", padding: 12, borderRadius: 20 },
-  sendText: { color: "white", fontWeight: "bold" },
+  input: { flex: 1,
+  borderWidth: 1, 
+  borderColor: "#ccc",
+  borderRadius: 20, 
+  paddingHorizontal: 12 },
+  sendButton: { marginLeft: 8, 
+  backgroundColor: "#4e8ef7", 
+  padding: 12, borderRadius: 20 },
+  sendText: { color: "white",
+  fontWeight: "bold" },
 });

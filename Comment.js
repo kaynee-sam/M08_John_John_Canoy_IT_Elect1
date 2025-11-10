@@ -37,19 +37,19 @@ export default function Comment() {
           placeholder="Write a comment..."
         />
         <TouchableOpacity style={styles.button} onPress={addComment}>
-          <Text style={styles.buttonText}>Post</Text>
+          <Text style={styles.buttonText}>Comment</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
 
-// Styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: 40,
-    backgroundColor: "#f9f9f9",
+    backgroundColor: "green",
+    fontFamily: "Times New Roman",
   },
   title: {
     fontSize: 22,
@@ -81,6 +81,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: "#ddd",
     backgroundColor: "#fff",
+    fontStyle: 'Times New Roman',
   },
   input: {
     flex: 1,
